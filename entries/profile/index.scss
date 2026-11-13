@@ -1,0 +1,48 @@
+.wp-admin-bar-tools-list {
+  margin: 0;
+  max-width: 28rem;
+}
+
+.wp-admin-bar-tools-item {
+  align-items: center;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  cursor: grab;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 0 -1px;
+  padding: 0.5rem 0.75rem;
+
+  &.is-dragging {
+    opacity: 0.5;
+  }
+}
+
+.wp-admin-bar-tools-label {
+  flex: 1;
+}
+
+.wp-admin-bar-tools-new {
+  color: #2271b1;
+}
+
+.wp-admin-bar-tools-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+// Scoped under the actions wrapper to outrank core's `.wp-core-ui .button-link` underline.
+.wp-admin-bar-tools-actions .wp-admin-bar-tools-move {
+  line-height: 1;
+
+  &,
+  &:hover,
+  &:focus,
+  .dashicons {
+    text-decoration: none;
+  }
+
+  &:disabled {
+    opacity: 0.35;
+  }
+}
