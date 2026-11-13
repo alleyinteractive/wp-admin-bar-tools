@@ -17,6 +17,9 @@ use Alley\WP\Features\Group;
 function main(): void {
 	$plugin = new Group(
 		new Features\Record_Seen_Nodes(),
+		new Features\Reorder_Nodes(),
+		new Features\Profile_Section(),
+		new Features\Overflow_Menu(),
 	);
 
 	$plugin->boot();
