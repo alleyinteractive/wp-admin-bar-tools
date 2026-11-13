@@ -1,19 +1,19 @@
 <?php
 /**
- * Create WordPress Plugin Tests: Base Test Class
+ * WP Admin Bar Tools Tests: Base Test Class
  *
- * @package create-wordpress-plugin
+ * @package wp-admin-bar-tools
  */
 
 declare(strict_types=1);
 
-namespace Alley\WP\Create_WordPress_Plugin\Tests;
+namespace Alley\WP\Admin_Bar_Tools\Tests;
 
 use Mantle\Testing\Concerns\Prevent_Remote_Requests;
 use Mantle\Testkit\Test_Case as TestkitTest_Case;
 
 /**
- * Create WordPress Plugin Base Test Case
+ * WP Admin Bar Tools Base Test Case
  */
 abstract class TestCase extends TestkitTest_Case {
 	use Prevent_Remote_Requests;

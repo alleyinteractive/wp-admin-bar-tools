@@ -1,22 +1,22 @@
 <?php
 /**
- * Plugin Name: Create WordPress Plugin
- * Plugin URI: https://github.com/alleyinteractive/create-wordpress-plugin
- * Description: A skeleton WordPress plugin
+ * Plugin Name: WP Admin Bar Tools
+ * Plugin URI: https://github.com/alleyinteractive/wp-admin-bar-tools
+ * Description: Reorder and hide admin bar items per user, and fold overflowing items into a More menu.
  * Version: 0.0.0
- * Author: author_name
- * Author URI: https://github.com/alleyinteractive/create-wordpress-plugin
+ * Author: Alley Interactive
+ * Author URI: https://github.com/alleyinteractive/wp-admin-bar-tools
  * Requires at least: 7.1
  * Requires PHP: 8.4
  * Tested up to: 7.1
  *
- * Text Domain: create-wordpress-plugin
+ * Text Domain: wp-admin-bar-tools
  * Domain Path: /languages/
  *
- * @package create-wordpress-plugin
+ * @package wp-admin-bar-tools
  */
 
-namespace Alley\WP\Create_WordPress_Plugin;
+namespace Alley\WP\Admin_Bar_Tools;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -25,9 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Root directory to this plugin.
  */
-define( 'CREATE_WORDPRESS_PLUGIN_DIR', __DIR__ );
-
-/* Start Composer Loader */
+define( 'WP_ADMIN_BAR_TOOLS_DIR', __DIR__ );
 
 // Check if Composer is installed (remove if Composer is not required for your plugin).
 if ( ! file_exists( __DIR__ . '/vendor/wordpress-autoload.php' ) ) {
@@ -41,7 +39,7 @@ if ( ! file_exists( __DIR__ . '/vendor/wordpress-autoload.php' ) ) {
 			function () {
 				?>
 				<div class="notice notice-error">
-					<p><?php esc_html_e( 'Composer is not installed and create-wordpress-plugin cannot load. Try using a `*-built` branch if the plugin is being loaded as a submodule.', 'create-wordpress-plugin' ); ?></p>
+					<p><?php esc_html_e( 'Composer is not installed and wp-admin-bar-tools cannot load. Try using a `*-built` branch if the plugin is being loaded as a submodule.', 'wp-admin-bar-tools' ); ?></p>
 				</div>
 				<?php
 			}
@@ -53,8 +51,6 @@ if ( ! file_exists( __DIR__ . '/vendor/wordpress-autoload.php' ) ) {
 	// Load Composer dependencies.
 	require_once __DIR__ . '/vendor/wordpress-autoload.php';
 }
-
-/* End Composer Loader */
 
 // Load the plugin's main files.
 require_once __DIR__ . '/src/assets.php';

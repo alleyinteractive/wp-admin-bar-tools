@@ -2,10 +2,10 @@
 /**
  * The main plugin function
  *
- * @package create-wordpress-plugin
+ * @package wp-admin-bar-tools
  */
 
-namespace Alley\WP\Create_WordPress_Plugin;
+namespace Alley\WP\Admin_Bar_Tools;
 
 use Alley\WP\Features\Group;
 

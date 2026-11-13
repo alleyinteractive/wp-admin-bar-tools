@@ -1,13 +1,13 @@
 <?php
 /**
- * Create WordPress Plugin Tests: Example Feature Test
+ * WP Admin Bar Tools Tests: Example Feature Test
  *
- * @package create-wordpress-plugin
+ * @package wp-admin-bar-tools
  */
 
-namespace Alley\WP\Create_WordPress_Plugin\Tests\Feature;
+namespace Alley\WP\Admin_Bar_Tools\Tests\Feature;
 
-use Alley\WP\Create_WordPress_Plugin\Tests\TestCase;
+use Alley\WP\Admin_Bar_Tools\Tests\TestCase;
 
 /**
  * A test suite for an example feature.

@@ -1,13 +1,13 @@
 <?php
 /**
- * Create WordPress Plugin Tests: Example Unit Test
+ * WP Admin Bar Tools Tests: Example Unit Test
  *
- * @package create-wordpress-plugin
+ * @package wp-admin-bar-tools
  */
 
 declare(strict_types=1);
 
-namespace Alley\WP\Create_WordPress_Plugin\Tests\Unit;
+namespace Alley\WP\Admin_Bar_Tools\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 
