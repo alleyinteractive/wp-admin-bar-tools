@@ -5,8 +5,6 @@
  * @package wp-admin-bar-tools
  */
 
-declare(strict_types=1);
-
 namespace Alley\WP\Admin_Bar_Tools;
 
 use Alley\WP\Features\Group;
@@ -15,7 +13,9 @@ use Alley\WP\Features\Group;
  * Boot the plugin's features.
  */
 function main(): void {
-	$plugin = new Group();
+	$plugin = new Group(
+		new Features\Record_Seen_Nodes(),
+	);
 
 	$plugin->boot();
 }
