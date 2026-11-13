@@ -1,6 +1,6 @@
 <?php
 /**
- * The main plugin function
+ * Instantiates the plugin.
  *
  * @package wp-admin-bar-tools
  */
@@ -10,26 +10,15 @@ namespace Alley\WP\Admin_Bar_Tools;
 use Alley\WP\Features\Group;
 
 /**
- * Instantiate the plugin.
+ * Boot the plugin's features.
  */
 function main(): void {
 	$plugin = new Group(
-		new Features\Register_Block_Manifest(),
-		new Features\Load_Entries( cache: 'local' !== wp_get_environment_type() ),
-		// Add features here.
+		new Features\Record_Seen_Nodes(),
+		new Features\Reorder_Nodes(),
+		new Features\Profile_Section(),
+		new Features\Overflow_Menu(),
 	);
-
-	/*
-	 * Add additional features here.
-	 *
-	 * Example:
-	 *
-	 *   $plugin->include( new Features\My_New_Feature() );
-	 *
-	 * You can generate a new feature using `npx @alleyinteractive/scaffolder@latest feature`.
-	 *
-	 * @see https://github.com/alleyinteractive/wp-type-extensions
-	 */
 
 	$plugin->boot();
 }
