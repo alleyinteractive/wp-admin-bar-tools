@@ -1,35 +1,21 @@
 <?php
 /**
- * The main plugin function
+ * Instantiates the plugin.
  *
- * @package create-wordpress-plugin
+ * @package wp-admin-bar-tools
  */
 
-namespace Alley\WP\Create_WordPress_Plugin;
+declare(strict_types=1);
+
+namespace Alley\WP\Admin_Bar_Tools;
 
 use Alley\WP\Features\Group;
 
 /**
- * Instantiate the plugin.
+ * Boot the plugin's features.
  */
 function main(): void {
-	$plugin = new Group(
-		new Features\Register_Block_Manifest(),
-		new Features\Load_Entries( cache: 'local' !== wp_get_environment_type() ),
-		// Add features here.
-	);
-
-	/*
-	 * Add additional features here.
-	 *
-	 * Example:
-	 *
-	 *   $plugin->include( new Features\My_New_Feature() );
-	 *
-	 * You can generate a new feature using `npx @alleyinteractive/scaffolder@latest feature`.
-	 *
-	 * @see https://github.com/alleyinteractive/wp-type-extensions
-	 */
+	$plugin = new Group();
 
 	$plugin->boot();
 }
