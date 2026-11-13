@@ -36,7 +36,7 @@
     "@wordpress/i18n": "^6.13.1",
     "@wordpress/plugins": "^7.40.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@alleyinteractive/build-tool": "^0.3.0",
