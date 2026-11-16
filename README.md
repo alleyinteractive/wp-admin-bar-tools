@@ -33,9 +33,10 @@ their own bar.
   into a "…" dropdown. The first two items always stay in the bar. Runs wherever
   the admin bar shows (front end and wp-admin), above 782px.
 - **Reorder and hide.** Each user gets an "Admin bar" section on their own
-  profile screen with a sortable list per side. Order and hidden items are saved
-  per user, per site. The account menu can be moved but never hidden. Items the
-  user hasn't saved a position for land at the end of their side.
+  profile screen with a list per side, reordered with Move up and Move down
+  buttons. Order and hidden items are saved per user, per site. The account menu
+  can be moved but never hidden. Items the user hasn't saved a position for land
+  at the end of their side.
 - **Seen items.** The profile list is built from the items the user's bar has
   shown. Items not seen for 30 days drop off.
 
