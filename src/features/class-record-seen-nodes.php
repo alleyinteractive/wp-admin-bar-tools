@@ -5,17 +5,20 @@
  * @package wp-admin-bar-tools
  */
 
+declare(strict_types=1);
+
 namespace Alley\WP\Admin_Bar_Tools\Features;
 
 use Alley\WP\Admin_Bar_Tools\Seen_Nodes;
 use Alley\WP\Admin_Bar_Tools\Top_Level_Nodes;
-use Alley\WP\Types\Feature;
+use Mantle\Support\Attributes\Action;
+use Mantle\Types\Hookable_Feature;
 use WP_Admin_Bar;
 
 /**
  * Records which items each bar shows, for the profile screen's list.
  */
-final class Record_Seen_Nodes implements Feature {
+final class Record_Seen_Nodes extends Hookable_Feature {
 	/**
 	 * Runs after other plugins have removed items, but before this plugin hides
 	 * any, so hidden items stay in the list and can be un-hidden. Items added
@@ -24,15 +27,9 @@ final class Record_Seen_Nodes implements Feature {
 	public const int PRIORITY = 10000;
 
 	/**
-	 * Boot the feature.
-	 */
-	public function boot(): void {
-		add_action( 'wp_before_admin_bar_render', $this->record( ... ), self::PRIORITY );
-	}
-
-	/**
 	 * Record the current bar's top-level items.
 	 */
+	#[Action( 'wp_before_admin_bar_render', self::PRIORITY )]
 	public function record(): void {
 		global $wp_admin_bar;
 

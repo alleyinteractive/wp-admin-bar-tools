@@ -5,6 +5,8 @@
  * @package wp-admin-bar-tools
  */
 
+declare(strict_types=1);
+
 namespace Alley\WP\Admin_Bar_Tools;
 
 use WP_Admin_Bar;
