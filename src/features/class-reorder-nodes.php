@@ -22,6 +22,8 @@ use WP_Admin_Bar;
 final class Reorder_Nodes extends Hookable_Feature {
 	/**
 	 * Hide and reorder the current user's top-level items.
+	 *
+	 * Runs after Record_Seen_Nodes, so hidden items are recorded before they're removed.
 	 */
 	#[Action( 'wp_before_admin_bar_render', Record_Seen_Nodes::PRIORITY + 1 )]
 	public function apply(): void {
