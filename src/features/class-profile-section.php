@@ -5,12 +5,15 @@
  * @package wp-admin-bar-tools
  */
 
+declare(strict_types=1);
+
 namespace Alley\WP\Admin_Bar_Tools\Features;
 
 use Alley\WP\Admin_Bar_Tools\Node_Order;
 use Alley\WP\Admin_Bar_Tools\Preferences;
 use Alley\WP\Admin_Bar_Tools\Seen_Nodes;
-use Alley\WP\Types\Feature;
+use Mantle\Support\Attributes\Action;
+use Mantle\Types\Hookable_Feature;
 use WP_User;
 
 use function Alley\WP\Admin_Bar_Tools\enqueue_entry;
@@ -21,7 +24,7 @@ use function Alley\WP\Admin_Bar_Tools\enqueue_entry;
  * Only `show_user_profile` and `personal_options_update` are hooked, so one
  * user can't edit another's bar.
  */
-final class Profile_Section implements Feature {
+final class Profile_Section extends Hookable_Feature {
 	/**
 	 * Nonce action and field name.
 	 */
@@ -33,19 +36,11 @@ final class Profile_Section implements Feature {
 	private const string FIELD = 'wp_admin_bar_tools';
 
 	/**
-	 * Boot the feature.
-	 */
-	public function boot(): void {
-		add_action( 'show_user_profile', $this->render( ... ) );
-		add_action( 'personal_options_update', $this->save( ... ) );
-		add_action( 'admin_enqueue_scripts', $this->enqueue( ... ) );
-	}
-
-	/**
 	 * Enqueue the reorder controls on the profile screen only.
 	 *
 	 * @param string $hook_suffix Current admin page.
 	 */
+	#[Action( 'admin_enqueue_scripts' )]
 	public function enqueue( string $hook_suffix ): void {
 		if ( 'profile.php' === $hook_suffix ) {
 			enqueue_entry( 'profile' );
@@ -57,6 +52,7 @@ final class Profile_Section implements Feature {
 	 *
 	 * @param WP_User $user Profile user.
 	 */
+	#[Action( 'show_user_profile' )]
 	public function render( WP_User $user ): void {
 		$prefs = new Preferences( $user->ID );
 		$seen  = ( new Seen_Nodes( $user->ID ) )->all();
@@ -117,9 +113,13 @@ final class Profile_Section implements Feature {
 		$hidden = $prefs->hidden();
 		?>
 		<tr>
-			<th scope="row"><?php echo esc_html( $title ); ?></th>
+			<th scope="row" id="<?php echo esc_attr( "wp-admin-bar-tools-{$group}-title" ); ?>"><?php echo esc_html( $title ); ?></th>
 			<td>
-				<ol class="wp-admin-bar-tools-list" data-wp-admin-bar-tools-list>
+				<ol
+					class="wp-admin-bar-tools-list"
+					data-wp-admin-bar-tools-list
+					aria-labelledby="<?php echo esc_attr( "wp-admin-bar-tools-{$group}-title" ); ?>"
+				>
 					<?php foreach ( $ids as $id ) : ?>
 						<li class="wp-admin-bar-tools-item" data-label="<?php echo esc_attr( $seen[ $id ]['label'] ); ?>">
 							<input type="hidden" name="<?php echo esc_attr( self::FIELD ); ?>[order][<?php echo esc_attr( $group ); ?>][]" value="<?php echo esc_attr( $id ); ?>" />
@@ -136,6 +136,10 @@ final class Profile_Section implements Feature {
 									<?php disabled( in_array( $id, Preferences::LOCKED, true ) ); ?>
 								/>
 								<?php esc_html_e( 'Hide', 'wp-admin-bar-tools' ); ?>
+								<span class="screen-reader-text"><?php echo esc_html( $seen[ $id ]['label'] ); ?></span>
+								<?php if ( in_array( $id, Preferences::LOCKED, true ) ) : ?>
+									<span class="description"><?php esc_html_e( '(always shown)', 'wp-admin-bar-tools' ); ?></span>
+								<?php endif; ?>
 							</label>
 						</li>
 					<?php endforeach; ?>
@@ -150,6 +154,7 @@ final class Profile_Section implements Feature {
 	 *
 	 * @param int $user_id Profile user ID.
 	 */
+	#[Action( 'personal_options_update' )]
 	public function save( int $user_id ): void {
 		$nonce = $_POST[ self::NONCE ] ?? ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 

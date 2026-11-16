@@ -5,28 +5,25 @@
  * @package wp-admin-bar-tools
  */
 
+declare(strict_types=1);
+
 namespace Alley\WP\Admin_Bar_Tools\Features;
 
 use Alley\WP\Admin_Bar_Tools\Node_Order;
 use Alley\WP\Admin_Bar_Tools\Preferences;
 use Alley\WP\Admin_Bar_Tools\Top_Level_Nodes;
-use Alley\WP\Types\Feature;
+use Mantle\Support\Attributes\Action;
+use Mantle\Types\Hookable_Feature;
 use WP_Admin_Bar;
 
 /**
  * Applies the user's saved order and hidden items to the bar.
  */
-final class Reorder_Nodes implements Feature {
-	/**
-	 * Boot the feature.
-	 */
-	public function boot(): void {
-		add_action( 'wp_before_admin_bar_render', $this->apply( ... ), Record_Seen_Nodes::PRIORITY + 1 );
-	}
-
+final class Reorder_Nodes extends Hookable_Feature {
 	/**
 	 * Hide and reorder the current user's top-level items.
 	 */
+	#[Action( 'wp_before_admin_bar_render', Record_Seen_Nodes::PRIORITY + 1 )]
 	public function apply(): void {
 		global $wp_admin_bar;
 

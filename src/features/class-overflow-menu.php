@@ -5,28 +5,25 @@
  * @package wp-admin-bar-tools
  */
 
+declare(strict_types=1);
+
 namespace Alley\WP\Admin_Bar_Tools\Features;
 
 use Alley\WP\Admin_Bar_Tools\Preferences;
-use Alley\WP\Types\Feature;
+use Mantle\Support\Attributes\Action;
+use Mantle\Types\Hookable_Feature;
 
 use function Alley\WP\Admin_Bar_Tools\enqueue_entry;
 
 /**
  * Loads the script that folds items that don't fit into a "More" menu.
  */
-final class Overflow_Menu implements Feature {
-	/**
-	 * Boot the feature.
-	 */
-	public function boot(): void {
-		add_action( 'wp_enqueue_scripts', $this->enqueue( ... ) );
-		add_action( 'admin_enqueue_scripts', $this->enqueue( ... ) );
-	}
-
+final class Overflow_Menu extends Hookable_Feature {
 	/**
 	 * Enqueue wherever the bar shows, unless it's turned off.
 	 */
+	#[Action( 'wp_enqueue_scripts' )]
+	#[Action( 'admin_enqueue_scripts' )]
 	public function enqueue(): void {
 		if ( ! is_admin_bar_showing() ) {
 			return;
