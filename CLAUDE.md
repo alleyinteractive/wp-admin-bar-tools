@@ -58,7 +58,7 @@ admin notice and stops.
 ### Supporting classes (`src/`)
 - `Preferences` reads, normalizes and saves a user's order, hidden items and overflow setting.
 - `Seen_Nodes`, `Top_Level_Nodes` and `Node_Order` hold the seen-item bookkeeping, node collection and ordering logic.
-- `Assets::enqueue( $entry )` enqueues `build/<entry>/index.js` and `index.css` with the `index.asset.php` dependencies. It does nothing if the entry isn't built.
+- `enqueue_entry( $entry )` (procedural, in `src/assets.php`) enqueues `build/<entry>/index.js` and `index.css` with the `index.asset.php` dependencies. It does nothing if the entry isn't built.
 
 ### Data
 Preferences and seen items are per-user, per-site user meta, keyed with the
