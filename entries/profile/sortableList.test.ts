@@ -36,7 +36,7 @@ describe('sortableList', () => {
     document.body.innerHTML = '';
   });
 
-  it('adds labelled move buttons to every row', () => {
+  it('adds a Move up and Move down button to every row, each labelled with the row name', () => {
     const list = setup();
 
     expect(list.querySelectorAll('button')).toHaveLength(6);
@@ -45,7 +45,7 @@ describe('sortableList', () => {
     expect(button(list, 1, 1).querySelector('.dashicons-arrow-down-alt2')).not.toBeNull();
   });
 
-  it('disables the edge buttons', () => {
+  it('disables Move up on the first row and Move down on the last row, since they cannot move further', () => {
     const list = setup();
 
     expect(button(list, 0, 0).disabled).toBe(true);
@@ -53,7 +53,7 @@ describe('sortableList', () => {
     expect(button(list, 1, 0).disabled).toBe(false);
   });
 
-  it('moves a row up and down, changing the submitted order', () => {
+  it('reorders the rows when Move up and Move down are clicked, which changes the order that is submitted', () => {
     const list = setup();
 
     button(list, 1, 0).click();
@@ -63,7 +63,7 @@ describe('sortableList', () => {
     expect(values(list)).toEqual(['two', 'three', 'one']);
   });
 
-  it('announces the new position', () => {
+  it('announces the row name and its new position to screen readers after a move', () => {
     const list = setup();
 
     button(list, 2, 0).click();

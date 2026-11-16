@@ -1,8 +1,8 @@
 /**
- * Adds up/down buttons and drag handling to a server-rendered list.
+ * Adds up/down buttons to a server-rendered list.
  *
  * The saved order is just the DOM order of each row's hidden input, so moving
- * a row is all it takes. Buttons are the accessible path; dragging is extra.
+ * a row is all it takes.
  *
  * @param list The `ol` whose `li` children are reorderable.
  */
@@ -66,47 +66,11 @@ export default function sortableList(list: HTMLElement): void {
     return button;
   };
 
-  let dragged: HTMLElement | null = null;
-
   rows().forEach((row) => {
     const actions = document.createElement('span');
     actions.className = 'wp-admin-bar-tools-actions';
     actions.append(makeButton('Move up', row, -1), makeButton('Move down', row, 1));
     row.append(actions);
-
-    row.setAttribute('draggable', 'true');
-    row.addEventListener('dragstart', () => {
-      dragged = row;
-      row.classList.add('is-dragging');
-    });
-    row.addEventListener('dragend', () => {
-      row.classList.remove('is-dragging');
-      dragged = null;
-      refresh();
-      announce(row);
-    });
-  });
-
-  list.addEventListener('dragover', (event) => {
-    if (!dragged) {
-      return;
-    }
-
-    event.preventDefault();
-
-    const over = (event.target as HTMLElement).closest<HTMLElement>('li');
-
-    if (!over || over === dragged || over.parentElement !== list) {
-      return;
-    }
-
-    const { top, height } = over.getBoundingClientRect();
-
-    if (event.clientY < top + height / 2) {
-      over.before(dragged);
-    } else {
-      over.after(dragged);
-    }
   });
 
   refresh();

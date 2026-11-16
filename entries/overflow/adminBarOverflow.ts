@@ -29,11 +29,11 @@ export default function adminBarOverflow(bar: HTMLElement): () => void {
   more.className = 'menupop wp-admin-bar-tools-more';
   more.hidden = true;
   more.innerHTML = `
-    <a class="ab-item" href="#" role="button" aria-haspopup="true" aria-expanded="false">
+    <a class="ab-item" href="#" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="wp-admin-bar-tools-more-menu">
       <span aria-hidden="true">&hellip;</span>
-      <span class="screen-reader-text">More</span>
+      <span class="screen-reader-text">More admin bar items</span>
     </a>
-    <div class="ab-sub-wrapper"><ul class="ab-submenu"></ul></div>
+    <div class="ab-sub-wrapper"><ul id="wp-admin-bar-tools-more-menu" class="ab-submenu"></ul></div>
   `;
   primary.append(more);
 
@@ -51,7 +51,7 @@ export default function adminBarOverflow(bar: HTMLElement): () => void {
     setOpen(false);
   };
 
-  const update = () => {
+  const layout = () => {
     restore();
 
     if (!window.matchMedia(DESKTOP_QUERY).matches) {
@@ -82,6 +82,18 @@ export default function adminBarOverflow(bar: HTMLElement): () => void {
     overflow.forEach((item) => submenu.append(item));
   };
 
+  // Moving a node drops focus from it, so put focus back on whatever had it.
+  // An item moved into the closed dropdown is hidden, so "More" takes focus instead.
+  const update = () => {
+    const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+
+    layout();
+
+    if (focused && focused !== document.activeElement) {
+      (submenu.contains(focused) ? toggle : focused).focus();
+    }
+  };
+
   const onToggleClick = (event: MouseEvent) => {
     event.preventDefault();
     setOpen(!more.classList.contains('is-open'));
@@ -108,6 +120,14 @@ export default function adminBarOverflow(bar: HTMLElement): () => void {
     }
   };
 
+  // Tabbing out of the open dropdown closes it.
+  const onFocusout = (event: FocusEvent) => {
+    if (event.relatedTarget instanceof Node && !more.contains(event.relatedTarget)) {
+      setOpen(false);
+    }
+  };
+
+  more.addEventListener('focusout', onFocusout);
   toggle.addEventListener('click', onToggleClick);
   toggle.addEventListener('keydown', onToggleKeydown);
   document.addEventListener('click', onDocumentClick);
@@ -131,6 +151,7 @@ export default function adminBarOverflow(bar: HTMLElement): () => void {
 
   return () => {
     observer.disconnect();
+    more.removeEventListener('focusout', onFocusout);
     toggle.removeEventListener('click', onToggleClick);
     toggle.removeEventListener('keydown', onToggleKeydown);
     document.removeEventListener('click', onDocumentClick);

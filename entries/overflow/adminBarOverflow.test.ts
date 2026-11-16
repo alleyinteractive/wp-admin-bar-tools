@@ -102,10 +102,28 @@ describe('adminBarOverflow', () => {
 
     const toggle = bar.querySelector('.wp-admin-bar-tools-more > .ab-item') as HTMLElement;
 
+    expect(bar.querySelector(`#${toggle.getAttribute('aria-controls')}`)?.classList.contains('ab-submenu'))
+      .toBe(true);
+
     toggle.click();
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('closes the dropdown when focus moves to something outside it', () => {
+    const bar = setup(650, 300);
+
+    adminBarOverflow(bar);
+
+    const more = bar.querySelector('.wp-admin-bar-tools-more') as HTMLElement;
+    const toggle = more.querySelector(':scope > .ab-item') as HTMLElement;
+
+    toggle.click();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
+    more.dispatchEvent(new FocusEvent('focusout', { relatedTarget: document.body }));
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
   });
 
