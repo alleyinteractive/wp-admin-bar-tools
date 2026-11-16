@@ -7,9 +7,10 @@
 
 namespace Alley\WP\Admin_Bar_Tools\Features;
 
-use Alley\WP\Admin_Bar_Tools\Assets;
 use Alley\WP\Admin_Bar_Tools\Preferences;
 use Alley\WP\Types\Feature;
+
+use function Alley\WP\Admin_Bar_Tools\enqueue_entry;
 
 /**
  * Loads the script that folds items that don't fit into a "More" menu.
@@ -44,6 +45,6 @@ final class Overflow_Menu implements Feature {
 			return;
 		}
 
-		Assets::enqueue( 'overflow' );
+		enqueue_entry( 'overflow' );
 	}
 }

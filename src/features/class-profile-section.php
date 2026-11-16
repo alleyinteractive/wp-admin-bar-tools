@@ -7,12 +7,13 @@
 
 namespace Alley\WP\Admin_Bar_Tools\Features;
 
-use Alley\WP\Admin_Bar_Tools\Assets;
 use Alley\WP\Admin_Bar_Tools\Node_Order;
 use Alley\WP\Admin_Bar_Tools\Preferences;
 use Alley\WP\Admin_Bar_Tools\Seen_Nodes;
 use Alley\WP\Types\Feature;
 use WP_User;
+
+use function Alley\WP\Admin_Bar_Tools\enqueue_entry;
 
 /**
  * An "Admin bar" section on the user's own profile screen.
@@ -47,7 +48,7 @@ final class Profile_Section implements Feature {
 	 */
 	public function enqueue( string $hook_suffix ): void {
 		if ( 'profile.php' === $hook_suffix ) {
-			Assets::enqueue( 'profile' );
+			enqueue_entry( 'profile' );
 		}
 	}
 

@@ -46,7 +46,7 @@ function get_entry_dir_path( string $dir_entry_name, bool $dir = false ): string
  *
  * @param string $dir_entry_name The entry point directory name.
  *
- * @return array{dependencies?: string[], version?: string}
+ * @return array{dependencies?: non-empty-string[], version?: string}
  */
 function get_entry_asset_map( string $dir_entry_name ): array {
 	$base_path = get_entry_dir_path( $dir_entry_name, true );
@@ -69,7 +69,7 @@ function get_entry_asset_map( string $dir_entry_name ): array {
  *
  * @param string $dir_entry_name The entry point directory name.
  *
- * @return array<string> The asset's dependency array.
+ * @return array<non-empty-string> The asset's dependency array.
  */
 function get_asset_dependency_array( string $dir_entry_name ): array {
 	$asset_arr = get_entry_asset_map( $dir_entry_name );
@@ -109,4 +109,30 @@ function get_entry_asset_url( string $dir_entry_name, ?string $filename = 'index
 	}
 
 	return '';
+}
+
+/**
+ * Enqueue an entry's script and, if it has one, its stylesheet.
+ *
+ * Does nothing if the entry hasn't been built.
+ *
+ * @param string $dir_entry_name The entry point directory name.
+ */
+function enqueue_entry( string $dir_entry_name ): void {
+	$script = get_entry_asset_url( $dir_entry_name );
+
+	if ( '' === $script ) {
+		return;
+	}
+
+	$handle  = "wp-admin-bar-tools-{$dir_entry_name}";
+	$version = get_asset_version( $dir_entry_name );
+
+	wp_enqueue_script( $handle, $script, get_asset_dependency_array( $dir_entry_name ), $version, true );
+
+	$style = get_entry_asset_url( $dir_entry_name, 'index.css' );
+
+	if ( '' !== $style ) {
+		wp_enqueue_style( $handle, $style, [], $version );
+	}
 }
