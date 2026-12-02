@@ -17,7 +17,7 @@ use Alley\WP\Admin_Bar_Tools\Tests\TestCase;
  */
 #[\PHPUnit\Framework\Attributes\CoversClass( \Alley\WP\Admin_Bar_Tools\Features\Profile_Section::class )]
 final class ProfileSectionTest extends TestCase {
-	private const NONCE = 'wp_admin_bar_tools_save';
+	private const string NONCE = 'wp_admin_bar_tools_save';
 
 	private int $user_id;
 
