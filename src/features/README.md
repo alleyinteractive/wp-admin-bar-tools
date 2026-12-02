@@ -2,9 +2,14 @@
 
 Features should be PHP classes that implement the [`Alley\WP\Types\Feature`
 interface](https://github.com/alleyinteractive/wp-type-extensions/blob/main/src/types/interface-feature.php).
+A feature that registers hooks should extend
+[`Mantle\Types\Hookable_Feature`](https://mantle.alley.com/docs/features/types.md)
+and declare each hook with an `#[Action]` attribute (see the example below)
+rather than implementing `boot()` itself. Register features in `src/main.php` in
+alphabetical order.
 
 Features should be located in the `src/features` directory of the plugin and
-have namespace `Alley\WP\Create_WordPress_Plugin\Features`.
+have namespace `Alley\WP\Admin_Bar_Tools\Features`.
 
 You can generate new features using the scaffolder: `npm run scaffold feature`.
 
@@ -57,17 +62,18 @@ lyrics would be passed in when the feature was called, as shown above.
 /**
  * Feature implementation of hello.php
  *
- * @package Create_WordPress_Plugin
+ * @package wp-admin-bar-tools
  */
 
-namespace Alley\WP\Create_WordPress_Plugin\Features;
+namespace Alley\WP\Admin_Bar_Tools\Features;
 
-use Alley\WP\Types\Feature;
+use Mantle\Support\Attributes\Action;
+use Mantle\Types\Hookable_Feature;
 
 /**
  * Hello class file
  */
-final class Hello implements Feature {
+final class Hello extends Hookable_Feature {
     /**
      * Set up.
      *
@@ -82,16 +88,9 @@ final class Hello implements Feature {
     ) {}
 
     /**
-     * Boot the feature.
-     */
-    public function boot(): void {
-        add_action( 'admin_notices', [ $this, 'hello_dolly' ] );
-        add_action( 'admin_head', [ $this, 'dolly_css' ] );
-    }
-
-    /**
      * Echos the chosen line.
      */
+    #[Action( 'admin_notices' )]
     public function hello_dolly(): void {
         $chosen = $this->get_lyric();
         $lang   = '';
@@ -113,6 +112,7 @@ final class Hello implements Feature {
     /**
      * Output css to position the paragraph.
      */
+    #[Action( 'admin_head' )]
     public function dolly_css(): void {
         echo "
         <style type='text/css'>

@@ -5,10 +5,8 @@ on:
     branches:
       - develop
       - main
+  # No branch filter so PRs stacked on feature branches are tested too.
   pull_request:
-    branches:
-      - develop
-      - main
     types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
@@ -22,7 +20,7 @@ jobs:
     # Define a matrix of PHP/WordPress versions to test against
     strategy:
       matrix:
-        php: [8.4, 8.5]
+        php: [8.3, 8.4, 8.5]
         wordpress: ["latest"]
     runs-on: ubuntu-latest
     # Cancel any existing runs of this workflow
@@ -54,6 +52,7 @@ jobs:
         with:
           php-version: '${{ matrix.php }}'
           wordpress-version: '${{ matrix.wordpress }}'
+          skip-services: 'true'
           skip-wordpress-install: 'true'
   # This required job ensures that all PR checks have passed before merging.
   all-pr-checks-passed:

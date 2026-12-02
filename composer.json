@@ -1,24 +1,25 @@
 {
-  "name": "alleyinteractive/create-wordpress-plugin",
-  "description": "A skeleton WordPress plugin",
+  "name": "alleyinteractive/wp-admin-bar-tools",
+  "description": "Reorder and hide admin bar items per user, and fold overflowing items into a More menu.",
   "type": "wordpress-plugin",
   "keywords": [
     "alleyinteractive",
-    "create-wordpress-plugin"
+    "wp-admin-bar-tools"
   ],
-  "homepage": "https://github.com/alleyinteractive/create-wordpress-plugin",
+  "homepage": "https://github.com/alleyinteractive/wp-admin-bar-tools",
   "license": "GPL-2.0-or-later",
   "authors": [
     {
-      "name": "author_name",
-      "email": "email@domain.com"
+      "name": "Alley Interactive",
+      "email": "info@alley.com"
     }
   ],
   "require": {
-    "php": "^8.4",
+    "php": "^8.3",
     "alleyinteractive/composer-wordpress-autoloader": "^1.0",
     "alleyinteractive/wp-type-extensions": "^5.0",
-    "mantle-framework/support": "^1.15"
+    "mantle-framework/support": "^1.15",
+    "mantle-framework/types": "^1.15"
   },
   "require-dev": {
     "alleyinteractive/alley-coding-standards": "^2.6",
@@ -36,13 +37,13 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "Alley\\WP\\Create_WordPress_Plugin\\Tests\\": "tests"
+      "Alley\\WP\\Admin_Bar_Tools\\Tests\\": "tests"
     }
   },
   "extra": {
     "wordpress-autoloader": {
       "autoload": {
-        "Alley\\WP\\Create_WordPress_Plugin\\": "src"
+        "Alley\\WP\\Admin_Bar_Tools\\": "src"
       }
     }
   },

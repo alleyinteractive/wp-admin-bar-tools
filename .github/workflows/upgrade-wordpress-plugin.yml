@@ -15,5 +15,5 @@ jobs:
     - uses: actions/checkout@v7
     - uses: alleyinteractive/action-update-wordpress-plugin@v2.1.0
       with:
-        plugin-file: 'plugin.php'
+        plugin-file: 'wp-admin-bar-tools.php'
         upgrade-npm-dependencies: "true"
