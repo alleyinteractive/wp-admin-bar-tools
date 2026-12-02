@@ -31,7 +31,10 @@ their own bar.
 
 - **Overflow menu.** When the left-hand items don't fit, trailing items move
   into a "…" dropdown. The first two items always stay in the bar. Runs wherever
-  the admin bar shows (front end and wp-admin), above 782px.
+  the admin bar shows (front end and wp-admin), on screens wider than 782px.
+  WordPress core switches to its own mobile admin bar at 782px and below, which
+  already collapses the bar into its own menu, so the plugin matches core's
+  breakpoint instead of the common 768px.
 - **Reorder and hide.** Each user gets an "Admin bar" section on their own
   profile screen with a list per side, reordered with Move up and Move down
   buttons. Order and hidden items are saved per user, per site. The account menu
@@ -48,7 +51,7 @@ their own bar.
 
 ## Development
 
-Requires Node 24 / npm 11 and PHP 8.3+.
+Requires Node 26 / npm 11 and PHP 8.3+.
 
 ```sh
 nvm use && npm install && composer install
