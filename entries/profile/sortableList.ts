@@ -20,7 +20,7 @@ export default function sortableList(list: HTMLElement): void {
     const all = rows();
 
     all.forEach((row, index) => {
-      const [up, down] = Array.from(row.querySelectorAll<HTMLButtonElement>('button'));
+      const [up, down] = Array.from(row.querySelectorAll<HTMLButtonElement>('button.wp-admin-bar-tools-move'));
 
       up.disabled = index === 0;
       down.disabled = index === all.length - 1;
@@ -48,7 +48,7 @@ export default function sortableList(list: HTMLElement): void {
     announce(row);
 
     // Keep focus on the button that was used, which may now be disabled at an edge.
-    const buttons = Array.from(row.querySelectorAll<HTMLButtonElement>('button'));
+    const buttons = Array.from(row.querySelectorAll<HTMLButtonElement>('button.wp-admin-bar-tools-move'));
     const target = buttons[delta === -1 ? 0 : 1];
     (target.disabled ? buttons[delta === -1 ? 1 : 0] : target).focus();
   };

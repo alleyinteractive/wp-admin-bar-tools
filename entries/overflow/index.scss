@@ -1,18 +1,41 @@
-// "More" dropdown built by adminBarOverflow.ts. Core's hover script only binds
-// at load, so open state is our own class. Core's admin bar is ID-based, so
-// matching its specificity requires IDs.
+// "More" dropdown built by adminBarOverflow.ts. Open state is our own
+// `is-open` class. Core's admin bar is ID-based, so matching its specificity
+// requires IDs.
 /* stylelint-disable selector-max-id */
 #wpadminbar .wp-admin-bar-tools-more {
+  position: relative;
+
   &[hidden] {
     display: none;
   }
 
   > .ab-sub-wrapper {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 100%;
+    background: #2c3338;
+    box-shadow: 0 3px 5px rgb(0 0 0 / 20%);
   }
 
   &.is-open > .ab-sub-wrapper {
     display: block;
+  }
+
+  &.is-open > .ab-item {
+    background: #2c3338;
+    color: #72aee6;
+  }
+
+  // Moved items that have their own submenu (e.g. "+ New") list it inline so
+  // it is reachable by keyboard and touch; a fly-out would depend on hover.
+  // stylelint-disable-next-line selector-max-compound-selectors
+  .ab-sub-wrapper .ab-sub-wrapper {
+    display: block;
+    position: static;
+    box-shadow: none;
+    margin: 0;
   }
 }
 /* stylelint-enable selector-max-id */
