@@ -26,7 +26,7 @@ export default function adminBarOverflow(bar: HTMLElement): () => void {
 
   const more = document.createElement('li');
   more.id = 'wp-admin-bar-tools-more';
-  more.className = 'menupop wp-admin-bar-tools-more';
+  more.className = 'wp-admin-bar-tools-more';
   more.hidden = true;
   more.innerHTML = `
     <a class="ab-item" href="#" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="wp-admin-bar-tools-more-menu">
