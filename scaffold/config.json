@@ -2,6 +2,6 @@
   "core_term_meta": true,
   "domain": "wp-admin-bar-tools",
   "folder": "src",
-  "namespace": "Create_WordPress_Plugin",
+  "namespace": "Admin_Bar_Tools",
   "require_path": "__DIR__"
 }

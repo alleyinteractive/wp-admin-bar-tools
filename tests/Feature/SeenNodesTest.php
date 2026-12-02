@@ -44,6 +44,38 @@ final class SeenNodesTest extends TestCase {
 		);
 	}
 
+	public function test_ignores_malformed_stored_entries(): void {
+		update_user_option(
+			$this->user_id,
+			Seen_Nodes::OPTION,
+			[
+				'good'         => [
+					'group' => 'left',
+					'label' => 'Good',
+					'seen'  => 1000,
+				],
+				'not-an-array' => 'oops',
+				'missing-seen' => [
+					'group' => 'left',
+					'label' => 'Missing',
+				],
+				'wrong-type'   => [
+					'group' => 'left',
+					'label' => 'Wrong',
+					'seen'  => '1000',
+				],
+			]
+		);
+
+		$seen = new Seen_Nodes( $this->user_id );
+
+		$this->assertSame( [ 'good' ], array_keys( $seen->all() ) );
+
+		// Recording over malformed data must not fatal.
+		$seen->record( [], 1000 );
+		$this->assertSame( [ 'good' ], array_keys( $seen->all() ) );
+	}
+
 	public function test_forgets_items_not_seen_within_the_ttl(): void {
 		$seen = new Seen_Nodes( $this->user_id );
 		$seen->record( [

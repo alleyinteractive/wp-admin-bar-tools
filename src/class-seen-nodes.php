@@ -52,9 +52,18 @@ final readonly class Seen_Nodes {
 			return [];
 		}
 
+		// Drop malformed entries so callers can rely on the Seen shape.
+		$valid = array_filter(
+			$stored,
+			static fn ( mixed $entry ): bool => is_array( $entry )
+				&& is_string( $entry['group'] ?? null )
+				&& is_string( $entry['label'] ?? null )
+				&& is_int( $entry['seen'] ?? null ),
+		);
+
 		// phpcs:ignore Generic.Commenting.DocComment.MissingShort
-		/** @var array<string, Seen> $stored */
-		return $stored;
+		/** @var array<string, Seen> $valid */
+		return $valid;
 	}
 
 	/**
