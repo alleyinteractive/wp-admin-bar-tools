@@ -15,7 +15,6 @@
     top: 100%;
     left: 0;
     min-width: 100%;
-    // The bar is fixed, so a long list can't be scrolled into view by the page.
     max-height: calc(100vh - 32px);
     overflow-y: auto;
     background: #2c3338;
