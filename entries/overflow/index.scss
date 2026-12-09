@@ -15,6 +15,9 @@
     top: 100%;
     left: 0;
     min-width: 100%;
+    // The bar is fixed, so a long list can't be scrolled into view by the page.
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
     background: #2c3338;
     box-shadow: 0 3px 5px rgb(0 0 0 / 20%);
   }
@@ -36,6 +39,12 @@
     position: static;
     box-shadow: none;
     margin: 0;
+
+    // Indent children so they read as belonging to the moved item above.
+    // stylelint-disable-next-line selector-max-compound-selectors
+    .ab-item {
+      padding-left: 2em;
+    }
   }
 }
 /* stylelint-enable selector-max-id */
