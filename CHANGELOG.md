@@ -2,7 +2,7 @@
 
 All notable changes to `WP Admin Bar Tools` will be documented in this file.
 
-## Unreleased
+## 0.1.1 - 2026-12-09
 
 - Indent nested items and make the overflow dropdown scrollable.
 
