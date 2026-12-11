@@ -4,7 +4,7 @@ Contributors: alleyinteractive
 
 Tags: alleyinteractive, admin bar, toolbar
 
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 
 Requires at least: 7.1
 

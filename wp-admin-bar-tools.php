@@ -3,7 +3,7 @@
  * Plugin Name: WP Admin Bar Tools
  * Plugin URI: https://github.com/alleyinteractive/wp-admin-bar-tools
  * Description: Reorder and hide admin bar items per user, and fold overflowing items into a More menu.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Author: Alley Interactive
  * Author URI: https://github.com/alleyinteractive/wp-admin-bar-tools
  * Requires at least: 7.1
