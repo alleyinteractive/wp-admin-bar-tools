@@ -8,7 +8,7 @@
  * Author URI: https://github.com/alleyinteractive/wp-admin-bar-tools
  * Requires at least: 7.1
  * Requires PHP: 8.3
- * Tested up to: 7.1
+ * Tested up to: 7.2
  *
  * Text Domain: wp-admin-bar-tools
  * Domain Path: /languages/
